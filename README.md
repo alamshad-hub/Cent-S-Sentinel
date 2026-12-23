@@ -1,116 +1,148 @@
-# CEnT-S Sentinel
+CEnT-S Sentinel
 
-Automated CISIA CEnT-S Examination Calendar Monitoring & Notification System
+A Python project I built to keep track of changes in the CISIA CEnT-S examination calendar.
 
-CEnT-S Sentinel is an independent Python-based project designed to monitor the CISIA CEnT-S examination calendar and identify important updates.
+About the project
 
-The system tracks calendar changes, stores event information, detects availability updates, and coordinates notifications through email and Telegram.
+I started this project because I wanted a simpler way to keep track of the CISIA CEnT-S examination calendar.
 
-## Project Status
+I used to check the calendar manually to see if new exam dates were available or if the number of seats had changed. Doing that again and again was not very convenient, so I decided to try building a tool that could do the checking for me.
 
-Developed and tested local prototype. Not publicly deployed.
+At first, I only had the idea of checking the calendar automatically. But as I continued working on it, I started adding more things. I wanted it to remember previous entries, recognise when something had changed, and notify people about those changes.
 
-## Key Features
+That is how the project gradually grew into what it is now.
 
-- Automated monitoring of the CISIA CEnT-S examination calendar.
-- Detection of new entries, availability changes, and seat increases.
-- SQLite database for calendar entries, event history, subscribers, and notification records.
-- Notification queue for managing email and Telegram deliveries.
-- Telegram bot integration and subscriber management.
-- Email verification and unsubscribe workflows.
-- Admin authentication, CSRF protection, secure sessions, and login rate limiting.
-- Automated tests for event detection, database operations, delivery workflows, and security.
+What it does
 
-## Technology Stack
+- Checks the CISIA CEnT-S calendar for updates.
+- Finds newly added examination dates.
+- Detects changes in booking availability.
+- Keeps track of increases in available seats.
+- Saves calendar information in an SQLite database.
+- Supports email and Telegram notifications.
+- Includes subscriber registration and email verification.
+- Handles subscriber consent and email unsubscribing.
+- Has an admin interface for managing the application.
+- Uses a queue to manage notifications and retry failed deliveries.
+- Prevents repeated notifications for the same unchanged information.
 
-| Technology | Purpose |
-|---|---|
-| Python | Core application logic |
-| Flask | Web application |
-| SQLite | Database |
-| HTML/CSS | Web interface |
-| Telegram Bot API | Telegram integration |
-| SMTP | Email notifications |
-| Git | Version control |
+Technologies I used
 
-## Project Structure
+Technology| How I used it
+Python| Building the main application
+Flask| Creating the web application and admin interface
+SQLite| Storing calendar entries and other data
+HTML and CSS| Building the web pages
+Telegram Bot API| Connecting the project with Telegram
+SMTP| Handling email delivery
+Python test scripts| Checking different parts of the application
 
-CEnT-S-Sentinel/
+How it works
+
+The application gets information from the public CISIA calendar and compares it with the information it has already saved.
+
+For example, if a new examination date appears or the number of available seats increases, the application can recognise that change instead of simply treating it as another calendar entry.
+
+It then saves the change in the database and prepares a notification.
+
+I kept the monitoring and notification parts separate, so checking the calendar and sending messages are handled by different components. This also makes it easier to manage failed deliveries and retry them when needed.
+
+Project structure
+
+I divided the project into different Python files rather than putting everything in one place. Each file handles a particular part of the application.
+
+Cent-S-Sentinel/
+│
 ├── main.py
 ├── monitor.py
 ├── calendar_fetcher.py
 ├── database.py
 ├── detector.py
-├── delivery_worker.py
 ├── scheduler.py
+│
+├── delivery_worker.py
+├── delivery_status.py
+├── notification_builder.py
+│
+├── email_sender.py
 ├── telegram_bot.py
 ├── telegram_sender.py
-├── email_sender.py
+│
+├── admin_routes.py
+├── unsubscribe_routes.py
+├── unsubscribe_tokens.py
+├── setup_admin.py
+│
 ├── templates/
 ├── test_*.py
 ├── requirements.txt
 ├── .env.example
 └── README.md
 
-## Installation
+Setting it up
 
-Clone the repository:
+If you want to run the project locally, you can start with these steps.
 
-git clone https://github.com/YOUR_USERNAME/CEnT-S-Sentinel.git
-cd CEnT-S-Sentinel
+1. Clone the repository
 
-Install the dependencies:
+git clone https://github.com/alamshad-hub/Cent-S-Sentinel.git
+cd Cent-S-Sentinel
+
+2. Install the required packages
 
 pip install -r requirements.txt
 
-Create your local environment file:
+3. Create the environment file
 
 cp .env.example .env
 
-Configure your environment variables before running the application.
+Add the required settings to ".env" for your own environment. Keep your private credentials there and do not upload them to GitHub.
 
-## Running the Application
-
-Start the Flask application:
+4. Start the application
 
 python main.py
 
-Start the Telegram bot:
+The scheduler and Telegram bot have their own components and need to be configured separately before use.
 
-python telegram_bot.py
+Testing
 
-Start the scheduler:
+I also spent time testing different parts of the project because I wanted to make sure that the main features were working as expected.
 
-python scheduler.py
+The project includes tests for things like calendar updates, change detection, database operations, notification delivery, and security.
 
-The scheduler is disabled by default. Configure it carefully before enabling automated monitoring or live notifications.
-
-## Testing
-
-Run the available test scripts:
+To run the test scripts:
 
 for f in test_*.py; do
     echo "Running $f"
     python "$f" || break
 done
 
-Check Python compilation:
+To check the Python files for compilation errors:
 
 python -m compileall -q .
 
-## Security and Privacy
+A few things about security
 
-- Keep API tokens, passwords, and secret keys private.
-- Never upload your actual ".env" file.
-- Do not publish subscriber databases or personal information.
-- Obtain subscriber consent before sending notifications.
-- Maintain email verification and unsubscribe functionality.
-- Use HTTPS before enabling live email subscription workflows.
+Since the project deals with subscriber information, I did not want to leave security as an afterthought.
 
-## Project Purpose
+I added email verification, subscriber consent handling, secure unsubscribe links, CSRF protection, and protections against repeated admin login attempts.
 
-This project demonstrates practical implementation of backend development, database management, automation, event detection, notification systems, API integration, and application security.
+Private settings and credentials are also kept outside the main source code in an environment file.
 
----
+These features have been tested during development, although the application has not yet gone through a full production security review.
 
-Developed as an independent software engineering project.
+Current status
+
+The project has been developed and tested locally, but it has not been publicly deployed yet.
+
+Email and Telegram live delivery are disabled by default. Some additional configuration and deployment work is still needed before it can be used as a public service.
+
+A little about why I made it
+
+I wanted to build something that solved an actual problem instead of just making another small programming project.
+
+While working on CEnT-S Sentinel, I got to deal with things I had not worked with together before, such as databases, automated monitoring, APIs, notification systems, and web application security.
+
+It was not always straightforward, and some parts took more time than I expected. But figuring out how the different pieces work together was probably the most valuable part of building it.
+
+This is an independent project and is not affiliated with or operated by CISIA.
