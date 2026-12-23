@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verify Email - CEnT-S Sentinel</title>
+</head>
+<body>
+    <main>
+        <h2>Confirm your email address</h2>
+        <p>Press the button below to verify your email and activate your subscription.</p>
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Confirm email verification</button>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+# Environment and secrets
+.env
+.env.*
+!/.env.example
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Databases and local data
+*.db
+*.sqlite
+*.sqlite3
+data/backups/
+data/regression_logs/
+
+# Logs
+*.log
+
+# Virtual environments
+venv/
+.venv/
+
+# Temporary backups and old code versions
+*.backup
+*.backup*
+*.bak
+*.before_*
+*.safety_backup
+*.delivery_backup
+*.events_backup
+*.queue_backup
+*.verification_backup
+*.pre_*
+delivery_worker.py.
+
+# Test database files
+data/*test*.db
+
+# Unused duplicate template pending review
+app/templates/
+
+
+# Additional backup and temporary files
+*.before*
+*.bak*
+*.tmp
+*.old
+*.tar.gz
+*.zip
+
+# Local databases and runtime data
+data/*
+!data/.gitkeep
+
+# Private audit and development files
+FINAL_AUDIT*.md
+check_env.py

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Notice | CEnT-S Sentinel</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #17243a;
+    line-height: 1.7;
+}
+header {
+    background: #10243d;
+    color: white;
+    padding: 20px 7%;
+    font-size: 22px;
+    font-weight: bold;
+}
+main {
+    max-width: 800px;
+    margin: 35px auto;
+    padding: 20px;
+}
+article {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px #14243a12;
+}
+h1, h2 { color: #10243d; }
+h1 { font-size: 28px; }
+h2 { font-size: 19px; margin-top: 25px; }
+.notice {
+    background: #fff4d6;
+    padding: 14px;
+    border-radius: 8px;
+    color: #674b00;
+}
+a { color: #1769aa; }
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #718096;
+}
+</style>
+</head>
+<body>
+<header>CEnT-S Sentinel</header>
+<main>
+<article>
+<h1>Privacy Notice</h1>
+<p><strong>Last updated:</strong> 15 November 2026</p>
+
+<p class="notice">
+<strong>Development notice:</strong> CEnT-S Sentinel is currently a local
+development prototype, not a public subscription service. Do not submit
+your real email address or other personal information while testing.
+</p>
+
+<h2>1. Information the prototype stores</h2>
+<p>The application may store:</p>
+<ul>
+<li>Your email address and subscription creation date.</li>
+<li>Email verification status and subscription active/inactive status.</li>
+<li>A hashed email-verification token and its expiry time.</li>
+<li>An unsubscribe-token version used to invalidate older unsubscribe links.</li>
+<li>Notification delivery records, including recipient, channel, status,
+attempt count, timestamps and error information.</li>
+<li>Public CEnT-S calendar information and detected event history.</li>
+<li>Administrative activity records, which may include an admin username,
+action and the affected subscriber's email address.</li>
+</ul>
+
+<h2>2. Why information is used</h2>
+<p>Subscriber information is used to manage subscriptions, verify email
+addresses, determine notification eligibility, deliver requested
+availability alerts and process unsubscribe requests. Calendar information
+is used to detect changes and prepare alerts. Administrative records support
+management and troubleshooting.</p>
+
+<h2>3. Verification and notifications</h2>
+<p>When a user registers, the application creates a verification token
+and stores its hash with a 24-hour expiry. In dry-run mode, no verification
+email is sent and the verification link is not displayed on the registration
+page. If live email delivery is enabled in a properly configured deployment,
+the verification link is sent to the address supplied by the subscriber.</p>
+<p>When live email delivery is enabled, the recipient's
+email address and notification content will be processed by the configured
+email service provider. If administrator Telegram alerts are enabled, the
+alert will be sent through Telegram to the configured administrator chat.
+These integrations are not currently enabled for this local test.</p>
+
+<h2>4. Storage and retention</h2>
+<p>The current prototype uses a local SQLite database. No automatic data
+retention period or scheduled deletion policy has been implemented.
+Records may remain in the database until manually removed.</p>
+<p>Any public deployment must identify its hosting and storage arrangements
+and establish a clear retention and deletion process before accepting
+real subscriber information.</p>
+
+<h2>5. Access and security</h2>
+<p>Administrative pages require an authenticated admin session. The
+application also uses CSRF protection and email-verification tokens.
+These safeguards do not guarantee that the application is secure against
+every risk. The prototype has not been approved for public deployment.</p>
+
+<h2>6. Sharing with service providers</h2>
+<p>No live subscriber notifications have been sent during the development
+tests described for this prototype. If external email or Telegram delivery
+is enabled, the information necessary for those messages will be processed
+by the corresponding provider. A public version must identify the providers
+and explain the relevant data transfers before launch.</p>
+
+<h2>7. Your choices</h2>
+<p>The application includes an unsubscribe process for active email
+subscriptions. A complete public service must also publish a working
+privacy contact and explain how users can request access, correction or
+deletion of their information.</p>
+
+<h2>8. Contact and public launch status</h2>
+<p>A privacy contact address and a complete public-service data policy have
+not yet been configured. Please do not use this development prototype
+with real personal information.</p>
+
+<p><a href="/">Return to CEnT-S Sentinel</a></p>
+</article>
+</main>
+<footer>CEnT-S Sentinel · Independent alert project</footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unsubscribe - CEnT-S Sentinel</title>
+</head>
+<body>
+    <main>
+        <h2>Unsubscribe from CEnT-S Sentinel?</h2>
+        <p>You will stop receiving CEnT-S availability email notifications.</p>
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Confirm unsubscribe</button>
+        </form>
+    </main>
+</body>
+</html>

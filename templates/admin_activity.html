@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Activity | CEnT-S Sentinel</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #f3f6fb;
+    color: #17243a;
+    font-family: Arial, sans-serif;
+}
+header {
+    background: #10243d;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+main { max-width: 1100px; margin: 30px auto; padding: 0 16px; }
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 18px 0;
+}
+.link {
+    display: inline-block;
+    padding: 10px 13px;
+    border-radius: 6px;
+    background: #1769aa;
+    color: white;
+    text-decoration: none;
+}
+.muted { color: #64748b; }
+.table-wrap { overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 750px;
+}
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e5eaf1;
+    font-size: 14px;
+}
+th { background: #eaf0f7; }
+
+@media (max-width: 700px) {
+    main { margin: 20px auto; }
+    .card { padding: 14px; }
+
+    table {
+        min-width: 0;
+        display: block;
+    }
+
+    thead { display: none; }
+
+    tbody, tr {
+        display: block;
+        width: 100%;
+    }
+
+    tbody tr {
+        background: #f8fafc;
+        border: 1px solid #e5eaf1;
+        border-radius: 9px;
+        margin: 12px 0;
+        padding: 8px;
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 6px;
+        overflow-wrap: anywhere;
+        text-align: right;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #475569;
+        text-align: left;
+        flex: 0 0 38%;
+    }
+
+    td[colspan] {
+        display: block;
+        text-align: center;
+    }
+
+    td[colspan]::before { content: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <strong>CEnT-S Sentinel · Admin Activity</strong>
+    <a class="link" href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+</header>
+
+<main>
+    <h1>Admin Activity Log</h1>
+    <p class="muted">
+        Records of subscriber activation, deactivation and deletion.
+    </p>
+
+    <section class="card">
+        <h2>Recent actions ({{ records|length }} shown)</h2>
+        <p class="muted">Showing the latest 200 records.</p>
+
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Log ID</th>
+                    <th>Admin</th>
+                    <th>Action</th>
+                    <th>Subscriber ID</th>
+                    <th>Subscriber Email</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for item in records %}
+                <tr>
+                    <td data-label="Log ID">{{ item[0] }}</td>
+                    <td data-label="Admin">{{ item[1] }}</td>
+                    <td data-label="Action">{{ item[2] }}</td>
+                    <td data-label="Subscriber ID">{{ item[3] }}</td>
+                    <td data-label="Subscriber Email">{{ item[4] or "—" }}</td>
+                    <td data-label="Timestamp">{{ item[5] }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">No admin activity recorded yet.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </section>
+
+    <a class="link" href="{{ url_for('admin.subscribers') }}">
+        Manage Subscribers
+    </a>
+</main>
+</body>
+</html>

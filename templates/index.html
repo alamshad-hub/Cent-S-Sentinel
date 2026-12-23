@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEnT-S Sentinel</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #17243a;
+}
+header {
+    background: #10243d;
+    color: white;
+    padding: 22px 7%;
+    font-size: 23px;
+    font-weight: bold;
+}
+main {
+    max-width: 700px;
+    margin: 55px auto;
+    padding: 20px;
+}
+.card {
+    background: white;
+    padding: 40px 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 30px #14243a12;
+}
+h1 { font-size: 34px; }
+p { color: #64748b; line-height: 1.7; }
+input[type=email] {
+    width: 100%;
+    padding: 15px;
+    margin: 15px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    text-align: left;
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 15px 0 20px;
+}
+.consent input { margin-top: 4px; }
+button {
+    background: #1769aa;
+    color: white;
+    border: 0;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+}
+a { color: #1769aa; }
+footer {
+    text-align: center;
+    color: #718096;
+    padding: 25px;
+}
+</style>
+</head>
+<body>
+<header>◉ CEnT-S Sentinel</header>
+<main>
+<section class="card">
+<h1>Never Miss a CEnT-S Slot</h1>
+<p>Stay informed when new CEnT-S exam availability is detected across participating universities.</p>
+
+<p><strong>Development prototype:</strong> Do not enter a real email address while testing.</p>
+
+<form action="/subscribe" method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<input
+    type="email"
+    name="email"
+    placeholder="Enter your email address"
+    required
+    maxlength="254"
+>
+
+<label class="consent">
+<input type="checkbox" name="consent" value="yes" required>
+<span>
+I have read the <a href="/privacy" target="_blank" rel="noopener">Privacy Notice</a>
+and consent to receive CEnT-S availability notifications by email.
+I understand that I can unsubscribe using the link included in notification emails.
+</span>
+</label>
+
+<button type="submit">Subscribe to Alerts</button>
+</form>
+
+<p>Free availability notifications for students.</p>
+</section>
+</main>
+<footer>
+CEnT-S Sentinel · Independent alert project ·
+<a href="/privacy">Privacy Notice</a>
+</footer>
+</body>
+</html>

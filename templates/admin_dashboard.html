@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | CEnT-S Sentinel</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #f3f6fb;
+    color: #17243a;
+    font-family: Arial, sans-serif;
+}
+header {
+    background: #10243d;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+main { max-width: 1100px; margin: 35px auto; padding: 0 18px; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 15px;
+}
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px #14243a0c;
+}
+.number { font-size: 30px; font-weight: bold; margin-top: 10px; }
+.muted { color: #64748b; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #e5eaf1;
+    font-size: 14px;
+}
+th { background: #eaf0f7; }
+.table-wrap { overflow-x: auto; margin-top: 15px; }
+button {
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #1769aa;
+    color: white;
+    cursor: pointer;
+}
+.nav-link {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 6px;
+    background: #1769aa;
+    color: white;
+    text-decoration: none;
+}
+h2 { margin-top: 32px; }
+@media (max-width: 600px) {
+    header { align-items: flex-start; }
+    th, td { padding: 10px; }
+}
+</style>
+</head>
+<body>
+<header>
+    <strong>CEnT-S Sentinel · Admin</strong>
+    <a class="nav-link" href="{{ url_for('admin.subscribers') }}">Manage Subscribers</a>
+    <a class="nav-link" href="{{ url_for('admin.activity') }}">Admin Activity</a>
+    <form method="POST" action="{{ url_for('admin.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Log out</button>
+    </form>
+</header>
+
+<main>
+    <h1>Dashboard</h1>
+    <p class="muted">System overview</p>
+
+    <section class="grid">
+        <article class="card">
+            <div class="muted">Total subscribers</div>
+            <div class="number">{{ metrics.subscribers }}</div>
+        </article>
+        <article class="card">
+            <div class="muted">Verified and active</div>
+            <div class="number">{{ metrics.verified_active }}</div>
+        </article>
+        <article class="card">
+            <div class="muted">Calendar entries</div>
+            <div class="number">{{ metrics.calendar_entries }}</div>
+        </article>
+        <article class="card">
+            <div class="muted">Detected events</div>
+            <div class="number">{{ metrics.events }}</div>
+        </article>
+        <article class="card">
+            <div class="muted">Total deliveries</div>
+            <div class="number">{{ metrics.deliveries }}</div>
+        </article>
+    </section>
+
+    <h2>Delivery status</h2>
+    <section class="grid">
+        {% for status, count in delivery_counts.items() %}
+        <article class="card">
+            <div class="muted">{{ status }}</div>
+            <div class="number">{{ count }}</div>
+        </article>
+        {% else %}
+        <article class="card">
+            <p class="muted">No notification deliveries recorded.</p>
+        </article>
+        {% endfor %}
+    </section>
+
+    <h2>Recent notification deliveries</h2>
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Channel</th>
+                <th>Status</th>
+                <th>Attempts</th>
+                <th>Event</th>
+                <th>University</th>
+                <th>Exam date</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in recent %}
+            <tr>
+                <td>{{ item[0] }}</td>
+                <td>{{ item[1] }}</td>
+                <td>{{ item[2] }}</td>
+                <td>{{ item[3] }}</td>
+                <td>{{ item[5] or "—" }}</td>
+                <td>{{ item[6] or "—" }}</td>
+                <td>{{ item[7] or "—" }}</td>
+                <td>{{ item[4] }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8">No deliveries yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</main>
+</body>
+</html>
